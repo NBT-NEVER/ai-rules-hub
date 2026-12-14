@@ -1,0 +1,67 @@
+name: ieee-figure
+version: 1.0.0
+description: >
+  Declarative manifest for the static/dynamic split. SKILL.md uses this to decide
+  which fragments to load for a given figure request.
+
+always_load:
+  - ../ieee-shared/core/stance.md
+  - ../ieee-shared/core/ethics-ai-policy.md
+  - ../ieee-shared/core/style-rules.md
+  - ../ieee-shared/core/terminology-ledger.md
+  - static/core/figure-baseline.md
+
+axes:
+  figure_type:
+    detect: |
+      Decide what kind of figure this is. Default to performance-curve.
+      Use architecture for Fig. 1 style system/block diagrams, module pipelines,
+      and data-flow overviews. Use performance-curve for line plots of a metric
+      against a variable (x-axis sweep, training curves, convergence). Use
+      comparison-table-figure for grouped or stacked bars comparing methods or
+      ablation variants. Use qualitative-visualization for images, heatmaps,
+      attention/saliency maps, and visual case studies. Use multi-panel when
+      several subfigures share one figure number with (a)(b)(c) labels.
+    values:
+      architecture:               static/fragments/figure_type/architecture.md
+      performance-curve:          static/fragments/figure_type/performance-curve.md
+      comparison-table-figure:    static/fragments/figure_type/comparison-table-figure.md
+      qualitative-visualization:  static/fragments/figure_type/qualitative-visualization.md
+      multi-panel:                static/fragments/figure_type/multi-panel.md
+    default: performance-curve
+    multi: false
+
+  column:
+    detect: |
+      Single-column figures are 3.5 in wide and sit in one column; double-column
+      figures are 7.16 in wide and use figure* in LaTeX. Default to single.
+      Use double when the figure needs a shared axis across many panels, a wide
+      architecture pipeline, or when the user says 通栏/跨栏/full-width.
+      If the manuscript is available, detect from how the figure is referenced.
+    values:
+      single: static/fragments/column/single.md
+      double: static/fragments/column/double.md
+    default: single
+    multi: false
+
+  output:
+    detect: |
+      Vector PDF is the default for everything drawn (curves, bars, diagrams).
+      Use raster-tiff only for photographs or microscope/output images that
+      cannot be exported as vectors; those need 300 dpi for photos, 600 dpi for
+      line art and mixed content. If the user already has a PNG/TIFF, keep the
+      raster axis and check its DPI.
+    values:
+      vector-pdf:  static/fragments/output/vector-pdf.md
+      raster-tiff: static/fragments/output/raster-tiff.md
+    default: vector-pdf
+    multi: false
+
+references:
+  on_demand:
+    - condition: a numeric parameter is contested - line width, tick length, font family, exact DPI for mixed figures, export settings
+      path: references/figure-specs.md
+    - condition: matplotlib code is needed for error bands, log axes, dual y-axes, heatmaps, or multi-panel alignment
+      path: references/figure-recipes.md
+    - condition: a pre-submission figure audit, grayscale test, or print test is requested
+      path: references/figure-review-checklist.md

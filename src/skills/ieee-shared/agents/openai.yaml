@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文起草与修改"
+  short_description: "参考十篇期刊论文选择文章结构，核对方法、实验与结论的对应关系"
+  default_prompt: "请用 $ieee-shared 根据我的草稿和实验记录修改论文，保留原有模板并指出证据缺口。"

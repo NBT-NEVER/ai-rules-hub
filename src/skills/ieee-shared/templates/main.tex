@@ -1,0 +1,195 @@
+%% IEEE Transactions skeleton -- ieee-trans-skills
+%% Compile: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+%% Template selector: https://template-selector.ieee.org  (verify current version)
+\documentclass[journal]{IEEEtran}
+
+% ---- core packages (keep minimal; extra packages can break the class) ----
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}      % three-line tables
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+% ---- optional: algorithmic blocks ----
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\begin{document}
+
+\title{Title With Eight to Fifteen Words Stating the Mechanism, Not the Field}
+
+\author{First A. Author,~\IEEEmembership{Student Member,~IEEE,}
+        Second B. Author,~\IEEEmembership{Member,~IEEE,}
+        and~Third C. Author,~\IEEEmembership{Senior Member,~IEEE}%
+\thanks{Manuscript received 1 January 2026; revised 1 March 2026; accepted 1 April 2026. Date of publication 1 May 2026; date of current version 1 June 2026. This work was supported in part by XXX under Grant YYY. \emph{(Corresponding author: Third C. Author.)}}%
+\thanks{The authors are with the School of XXX, University of YYY, City 000000, China (e-mail: author@example.edu.cn).}%
+\thanks{Digital Object Identifier 10.1109/TXXX.2026.0000000}}
+
+\markboth{IEEE Transactions on XXX,~Vol.~00, No.~0, January~2026}%
+{Author \MakeLowercase{\textit{et al.}}: Short Running Title}
+
+\maketitle
+
+\begin{abstract}
+State the problem and the specific failure of existing approaches in one or two
+sentences. Then state what this paper does. Then name the key mechanism in a
+single sentence. Then give one or two quantitative results with the condition
+under which they hold. Close with one bounded sentence on scope. No citations,
+no equations, no undefined abbreviations. Target 150--250 words; check the
+current author guide for the exact limit.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Index term one, index term two, index term three, index term four, index term five
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{he} first paragraph opens on a concrete operating condition, not
+on the importance of the field. Name the scenario, the requirement, and the
+constraint that makes the problem hard. Two to four sentences.
+
+The second block groups existing work into two or three technical routes and
+states, for each route, the exact condition under which it breaks
+\cite{ref1}, \cite{ref2}. This is where the paper earns its right to exist.
+
+The third block states the insight: what you exploit that prior work did not.
+
+The contribution list follows. Three or four items, each traceable to a section,
+figure, or table.
+\begin{itemize}
+\item We formulate X as Y, which differs from \cite{ref1} in that \ldots
+  (Section~\ref{sec:model}).
+\item We propose Z, which reduces A from $O(n^2)$ to $O(n\log n)$
+  (Section~\ref{sec:method}, Theorem~\ref{thm:complexity}).
+\item We show on three public benchmarks that Z improves B by 12.4\% over the
+  strongest baseline under C (Section~\ref{sec:exp}, Table~\ref{tab:main}).
+\end{itemize}
+
+The final paragraph of the introduction is a one-sentence roadmap, not a
+table of contents.
+
+\section{Related Work}
+\label{sec:related}
+Organize by mechanism, not by chronology. Each subsection ends with the shared
+limitation that motivates this paper.
+
+\subsection{Route A}
+\subsection{Route B}
+
+\section{System Model and Problem Formulation}
+\label{sec:model}
+\subsection{System Model}
+Define every symbol at first use. State each assumption with its practical
+justification. Put the symbol table here or in an appendix.
+
+\subsection{Problem Formulation}
+\begin{equation}
+\label{eq:problem}
+\min_{\mathbf{x}\in\mathcal{X}} \; f(\mathbf{x}) \quad \text{s.t.} \quad g_i(\mathbf{x})\le 0,\; i=1,\dots,I.
+\end{equation}
+Refer to it as ``in \eqref{eq:problem}'', not ``in Equation~\eqref{eq:problem}''.
+
+\section{Proposed Method}
+\label{sec:method}
+\subsection{Overview}
+Fig.~\ref{fig:framework} shows the pipeline. Explain why the pipeline has these
+stages before explaining how each stage is implemented.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/fig1_framework.pdf}
+\caption{Overall architecture of the proposed scheme. Solid arrows denote the
+inference path; dashed arrows denote the training-only path.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Module Design}
+Give the motivation first, then the formulation, then the design choice that
+follows from it. Never let pseudocode replace the explanation.
+
+\section{Analysis}
+\label{sec:analysis}
+\begin{theorem}
+\label{thm:complexity}
+Under Assumptions 1--3, the proposed scheme converges to a stationary point in
+$O(\log(1/\epsilon))$ iterations.
+\end{theorem}
+\begin{proof}
+Give the proof here, or move the full derivation to the appendix and keep the
+argument skeleton here. Do not hide the key step in the appendix.
+\end{proof}
+
+Table~\ref{tab:complexity} compares the per-iteration cost.
+
+\begin{table}[t]
+\caption{Per-Iteration Computational Cost}
+\label{tab:complexity}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Time & Memory \\
+\midrule
+Baseline \cite{ref2} & $O(n^2)$ & $O(n^2)$ \\
+Proposed & $O(n\log n)$ & $O(n)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiments}
+\label{sec:exp}
+\subsection{Setup}
+Datasets, splits, hardware, hyperparameter search space, number of runs, and
+the exact metric definition. A reader must be able to rerun this.
+
+\subsection{Baselines}
+State why each baseline was chosen and that its hyperparameters were tuned on
+the same budget. Unfair baselines are the fastest route to rejection.
+
+\subsection{Main Results}
+\begin{table}[t]
+\caption{Main Comparison (Mean $\pm$ Std Over 5 Runs)}
+\label{tab:main}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Metric A $\uparrow$ & Metric B $\downarrow$ \\
+\midrule
+Baseline 1 \cite{ref1} & $81.2\pm0.4$ & $12.8\pm0.3$ \\
+Proposed & $\mathbf{86.7\pm0.3}$ & $\mathbf{9.1\pm0.2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+\subsection{Sensitivity and Overhead}
+\subsection{Failure Cases}
+Report where the method breaks. Reviewers trust a paper more when it names its
+own boundary.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Restate what was done, what was established, and what remains open. Do not
+introduce new results. Do not end with a generic call for future research.
+
+\section*{Acknowledgment}
+The authors thank \ldots
+
+\appendices
+\section{Proof of Theorem~\ref{thm:complexity}}
+\label{app:proof}
+
+\begin{thebibliography}{1}
+\bibitem{ref1}
+A.~B. Author and C.~D. Author, ``Paper title,'' \emph{IEEE Trans. Wireless
+Commun.}, vol.~22, no.~3, pp.~1123--1137, Mar. 2023.
+\bibitem{ref2}
+A.~B. Author, ``Paper title,'' in \emph{Proc. IEEE INFOCOM}, 2023, pp.~1--10.
+\end{thebibliography}
+
+\end{document}

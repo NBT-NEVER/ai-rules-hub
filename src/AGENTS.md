@@ -14,6 +14,10 @@
 
 ## Skill 路由
 
+- 起草或修改中英文论文（含局部改写、润色、摘要、返修）时，动笔前先读 `skills/ieee-shared/SKILL.md` 及其指定的十篇论文结构总结和写作规则。未指定 IEEE 时也读取，按原稿、目标期刊或学校模板选用。只读文献、检索或纯排版无需触发。
+- IEEE 论文起草和论证重构用 `skills/ieee-writing`，保留原意的改稿用 `skills/ieee-polishing`，标题、摘要和关键词用 `skills/ieee-abstract`。
+- IEEE 实验与结果报告用 `skills/ieee-experiment`，制图用 `skills/ieee-figure`，IEEEtran 排版用 `skills/ieee-latex`，引用核查用 `skills/ieee-citation`。
+- IEEE 选刊和改投用 `skills/ieee-journal-match`，预审用 `skills/ieee-reviewer`，返修回复用 `skills/ieee-response`，投稿检查用 `skills/ieee-submission`。
 - 中文内容读写、防乱码、中文抽取/转存/写回、可复制到 Word 或写入 LaTeX 源文件的中文材料：`skills/chinese-encoding-guard`
 - 使用 LaTeX 编码撰写实验报告、课程论文、学术论文，且必须严格按给定模板生成、修改或验证 `.tex` 结构；也用于把学校模板抽取为可复用的通用 LaTeX 规则文档：`skills/latex-coding-report-requirements`
 - 代码编写、改代码、工程整理、Python 项目搭建、路径管理、中文注释规范、README 与 requirements 整理、同目录 README 中代码原理公式与变量说明：`skills/code-project-rules`
@@ -34,6 +38,7 @@
 
 ## 常见组合
 
+- 论文起草与修改先用 `ieee-shared` 核对贡献、方法、实验与结论，再按需要组合下列本科论文、语言、Word 或 LaTeX 规则。只改一段时限于指定范围。同一任务已读的参考可复用。默认 Cursor 项目中的 IEEE 规则若需相对路径资源，以本机 `%USERPROFILE%/.codex/skills/<对应技能名>/` 为基准。
 - 代码任务涉及中文注释、中文 README、中文输出：`skills/code-project-rules` + `skills/chinese-encoding-guard`
 - 版本化实验项目需要同步项目入口、改进日志和本次输出报告：`skills/code-project-rules` + `skills/chinese-encoding-guard`；输出报告涉及算法与结果分析时再加 `skills/lab-report-writer`，正式中文需降模板化时再加 `skills/academic-anti-ai-writing`
 - LaTeX 实验报告、课程论文或学术论文任务要求严格复用学校模板、老师模板、现有 `.tex` 样式或固定框架时：`skills/latex-coding-report-requirements`

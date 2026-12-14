@@ -1,0 +1,85 @@
+name: ieee-polishing
+version: 1.0.0
+description: >
+  Declarative manifest for the static/dynamic split. SKILL.md uses this to decide
+  which fragments to load for a given polishing request.
+
+always_load:
+  - ../ieee-shared/references/00_十篇论文结构性总结与写作参考.md
+  - ../ieee-shared/references/manuscript-rules.md
+  - ../ieee-shared/core/stance.md
+  - ../ieee-shared/core/ethics-ai-policy.md
+  - ../ieee-shared/core/style-rules.md
+  - static/core/stance.md
+  - static/core/failure-modes.md
+  - static/core/output-format.md
+
+axes:
+  paper_type:
+    detect: |
+      Decide what kind of paper this is. Default to algorithmic.
+      Use algorithmic for a new method, model, or learning scheme; systems for
+      protocol, architecture, deployment, or testbed work; theoretical for
+      analysis-first papers whose contribution is a bound, a theorem, or an
+      impossibility result. If the draft is a survey, stop and tell the user
+      that polishing a survey needs a different structure pass.
+    values:
+      algorithmic:  static/fragments/paper_type/algorithmic.md
+      systems:      static/fragments/paper_type/systems.md
+      theoretical:  static/fragments/paper_type/theoretical.md
+    default: algorithmic
+    multi: false
+
+  section:
+    detect: |
+      Identify which section(s) the user wants polished. The user may name one or
+      several. Skip this axis only when the input is standalone prose with no
+      section context, and state that you skipped it.
+    values:
+      abstract:     static/fragments/section/abstract.md
+      intro:        static/fragments/section/intro.md
+      related:      static/fragments/section/related.md
+      method:       static/fragments/section/method.md
+      experiments:  static/fragments/section/experiments.md
+      conclusion:   static/fragments/section/conclusion.md
+    multi: true
+
+  language:
+    detect: |
+      Use zh-to-en when the draft is in Chinese, or is in English but shows
+      Chinese-influenced structure: dropped subjects, comma splice chains,
+      topic-comment order, "we can see that", "obvious" as a connector, or
+      literal renderings of 通过/从而/使得. Otherwise use en.
+    values:
+      en:       static/fragments/language/en.md
+      zh-to-en: static/fragments/language/zh-to-en.md
+    default: en
+    multi: false
+
+  venue:
+    detect: |
+      Use trans for a regular Transactions paper, letters for a 4-5 page letter,
+      conference-extension when the manuscript extends a published conference
+      paper. Default trans. If the user names a specific journal, use trans and
+      load the matching file under ../ieee-shared/journal-profiles/ when it exists.
+    values:
+      trans:                static/fragments/venue/trans.md
+      letters:              static/fragments/venue/letters.md
+      conference-extension: static/fragments/venue/conference-extension.md
+    default: trans
+    multi: false
+
+references:
+  on_demand:
+    - condition: the user asks for alternative phrasings, or the draft repeats the same sentence openings, or a claim needs a more precise verb without changing strength
+      path: references/phrasebank-ieee.md
+    - condition: a full style audit is requested, or British and American spelling are mixed, or terminology drifts across sections
+      path: references/style-guardrails.md
+    - condition: the complaint is about placement rather than wording - sparse pages, stranded headings, figures that do not fill the column, Float too large, tables split across pages
+      path: references/latex-layout.md
+    - condition: a multi-location edit needs a whole-manuscript consistency check on terms, symbols, numbers, or dependent claims
+      path: ../ieee-shared/core/consistency-sweep.md
+    - condition: the draft needs a terminology or symbol ledger because the same object or letter is named differently in different places
+      path: ../ieee-shared/core/terminology-ledger.md
+    - condition: the target journal is named and its review emphasis or structure conventions affect the polish
+      path: ../ieee-shared/journal-profiles/generic.md

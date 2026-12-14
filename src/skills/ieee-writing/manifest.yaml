@@ -1,0 +1,101 @@
+name: ieee-writing
+version: 1.0.0
+description: >
+  ieee-writing 的轴式路由表。三个轴只决定"读哪个文件的哪一节"，不额外拆碎片文件：
+  ieee-writing 的知识块是整节写作，按节切碎会让同一节的规则散落多处。写作顺序、
+  贡献-证据映射与各节骨架的默认值写在 SKILL.md，本文件只负责确定本次要读的范围。
+
+always_load:
+  - ../ieee-shared/references/00_十篇论文结构性总结与写作参考.md
+  - ../ieee-shared/references/manuscript-rules.md
+  - ../ieee-shared/core/stance.md
+  - ../ieee-shared/core/ethics-ai-policy.md
+  - ../ieee-shared/core/section-jobs.md
+  - ../ieee-shared/core/page-budget.md
+  - ../ieee-shared/core/style-rules.md
+
+axes:
+  paper_type:
+    detect: |
+      判断本文最硬的证据是什么。新算法、新模型或学习方案，且有复杂度或收敛性分析
+      的选 algorithmic；协议、架构、部署、实测系统，贡献在工程整合与权衡的选 systems；
+      界、不可能性、渐近分析本身即贡献的选 theoretical。判据是证据形态，不是应用领域。
+      若稿件是综述，停止起草，说明综述需要另一种结构（按主题组织的观点链，不是定理链）。
+    values:
+      algorithmic:
+        file: references/argument-patterns.md
+        read: "§2 构造式（Method 的主模式）与 §5 模式组合顺序；对照式查 §1"
+      systems:
+        file: references/argument-patterns.md
+        read: "§4 权衡式（系统稿的主模式）与 §1 对照式；写不出权衡说明贡献不足"
+      theoretical:
+        file: references/argument-patterns.md
+        read: "§3 下界式与 §2 构造式；注意上下界必须同模型，见 §3 失败模式"
+    default: algorithmic
+    multi: false
+
+  section:
+    detect: |
+      识别本次要起草的节，可多选。用户要"整篇骨架"时七节全选，按 SKILL.md 第 5 节
+      的顺序写，不要按节号顺序。用户只给一个主题而无草稿时，默认先出 System Model 与
+      Method，再补 Introduction，并说明这一取舍。
+    values:
+      intro:
+        file: references/section-skeletons.md
+        read: "§2 五拍骨架、句子槽位、检查项；先读 §1 确认贡献条目与定位"
+      related:
+        file: references/section-skeletons.md
+        read: "§3 分族规则；族名必须是机制名，末句给共同局限"
+      system-model:
+        file: references/section-skeletons.md
+        read: "§4 四件必备物与假设四栏；每条假设必须有现实对应"
+      method:
+        file: references/section-skeletons.md
+        read: "§5 动机-设计-形式化-性质四拍与每模块配额"
+      analysis:
+        file: references/section-skeletons.md
+        read: "§6 定理链五栏与紧性讨论；定理前提只能引假设编号"
+      experiments:
+        file: references/section-skeletons.md
+        read: "§7 表骨架（主结果/消融/成本）与表注必填项"
+      conclusion:
+        file: references/section-skeletons.md
+        read: "§8 回收三段；超页时再看 §9 压缩优先级"
+    multi: true
+
+  venue:
+    detect: |
+      trans 为常规 Transactions 稿；letters 为 4-5 页单点结果；magazine 为面向读者的
+      教程化文章。用户未指定时用 trans。载体影响可承载的贡献量级与章节数，不影响
+      论证模式的选择。具体篇幅一律标【核】并核对当期 Author Guide。
+    values:
+      trans:
+        file: ../ieee-shared/core/page-budget.md
+        read: "§2 十二页分配与 §3 删除优先级；据此给每节定词数配额"
+      letters:
+        file: ../ieee-shared/core/page-budget.md
+        read: "§4 删完仍超页即贡献量级不匹配；letters 只保留单点贡献与最小实验集"
+      magazine:
+        file: ../ieee-shared/journal-profiles/generic.md
+        read: "§1 载体判断；magazine 不承载新定理，改为机制解释与图示链条"
+    default: trans
+    multi: false
+
+references:
+  on_demand:
+    - condition: 需要每节的骨架模板、句子槽位或篇幅配额
+      path: references/section-skeletons.md
+    - condition: 审稿人说增量不足、论证跳跃，或不确定这一节该用哪种论证模式
+      path: references/argument-patterns.md
+    - condition: 段落开头雷同、过渡靠连接词堆叠、首句无信息
+      path: references/opening-and-transitions.md
+    - condition: 需要建术语表或符号表，或同一字母在两节表示不同量
+      path: ../ieee-shared/core/terminology-ledger.md
+    - condition: 多节写完后需要收尾复查术语、符号、数字、声称的漂移
+      path: ../ieee-shared/core/consistency-sweep.md
+    - condition: 用户未指定目标刊，需要判断稿件属于哪类载体
+      path: ../ieee-shared/journal-profiles/generic.md
+    - condition: 目标刊为 TII 且需要该刊的 scope 与结构偏好
+      path: ../ieee-shared/journal-profiles/tii.md
+    - condition: 目标刊为 TMC 且需要该刊的 scope 与结构偏好
+      path: ../ieee-shared/journal-profiles/tmc.md

@@ -64,6 +64,30 @@
   负责 Git 暂存、提交、分支、远端仓库、GitHub 推送/拉取、代理检查、超时处理、大文件推送策略、Git LFS 取舍，以及 Cursor attribution 清理与禁用规则。
 - `formula-character-expression`
   负责公式字符表示/表达、对话中公式的完全渲染版与 LaTeX 版顺序、Word/PPT LaTeX 版选择逻辑、变量解释格式，以及同目录 README 中 GitHub 可渲染公式规则的转接说明。
+- `ieee-shared`
+  负责中英文论文起草与修改的共同入口。先读 `references/00_十篇论文结构性总结与写作参考.md` 与 `references/manuscript-rules.md`，核对研究证据、节次安排与结论范围。非 IEEE 稿件保留目标模板和原有论文技能的职责。
+- `ieee-writing`
+  负责 IEEE 全稿或单节起草、论证重构与贡献证据映射，按实际研究选择结构。
+- `ieee-polishing`
+  负责 IEEE 既有正文润色、翻译、压缩与主张强度核对，保留技术含义、符号、数字与引用。
+- `ieee-abstract`
+  负责标题、摘要和 Index Terms 的起草与修改，核对正文证据和结论。
+- `ieee-experiment`
+  负责实验设计、基线公平性、消融、统计报告和结果表组织。
+- `ieee-figure`
+  负责论文图件设计、尺寸、分辨率与灰度检查，保留配套检查脚本。
+- `ieee-latex`
+  负责 IEEEtran 排版、页数审计与浮动体问题，明确给定的模板仍优先。
+- `ieee-citation`
+  负责 IEEE 数字引用、BibTeX 格式、题录与引文核查。
+- `ieee-journal-match`
+  负责选刊、稿件与期刊范围匹配及改投方案。
+- `ieee-reviewer`
+  负责投稿前模拟审稿，按方法、实验和写作定位风险。
+- `ieee-response`
+  负责逐条回复审稿意见、修订说明、编辑信和修订位置追踪。
+- `ieee-submission`
+  负责投稿材料、伦理披露和提交前的合规核查。
 - `lab-report-writer`
   负责实验报告、算法说明、论文解读、README 式项目介绍、方法说明、实现逻辑概述和结果分析等中文说明性技术写作；深度论文先消费 `paper-reading-zh` 的阅读判断卡；涉及公式字符表示、渲染版与 LaTeX 版顺序、Word/PPT 格式选择时转接 `formula-character-expression`。
 - `latex-coding-report-requirements`
@@ -79,6 +103,12 @@
   负责维护整套 skill 体系本身，包括命名、分层、GitHub 仓库、构建脚本、安装脚本、同步部署流程、新 skill 的正确源目录落点，以及把新经验回写到 `recall-thinking`；在新增或大改 skill 时要联动参考系统 `skill-creator`。
 
 文献相关 skill 采用三段式职责链：`literature-downloader` 解决“找到并合法取得材料”，`paper-reading-zh` 解决“形成可核验的阅读判断”，`lab-report-writer` 或 `academic-paper-strategist` 解决“按目标文档写出或映射这些判断”。除非未来出现共同脚本、共同输入和共同输出，不能仅因主题相近就把三者合成一个 skill。
+
+### IEEE 技能组的维护
+
+上游为 [NBUSAI-INSSLab/ieee-trans-skills](https://github.com/NBUSAI-INSSLab/ieee-trans-skills)，导入版本见 `ieee-shared/references/manuscript-rules.md`。保留 11 个原名技能及同级 `ieee-shared` 共享资源目录。共享目录增加本地 `SKILL.md`，供构建脚本识别并作为论文通用入口。保留上游 MIT 许可、共享模板、规则、期刊资料、脚本与各技能依赖的相对路径。
+
+更新时合并本地入口和读取规则，保留 `ieee-writing`、`ieee-polishing` 的 `always_load` 及专项技能改文前的读取提示。十篇总结是从 `papers-LaTex/src/PDF/format/` 导入的完整快照，更新该参考时以用户指定版本核对内容和哈希。不要用上游目录覆盖本地增补。检查跨目录链接、清单路径及默认 Cursor 项目借用的本机 Codex 资源后按标准流程部署。
 
 ## 三、各层职责
 
