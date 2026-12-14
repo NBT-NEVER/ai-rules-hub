@@ -10,6 +10,13 @@ function Get-RepoRootFromScriptPath {
     return (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $ScriptPath)))
 }
 
+function Get-DefaultClaudeRoot {
+    if (-not [string]::IsNullOrWhiteSpace($env:CLAUDE_CONFIG_DIR)) {
+        return $env:CLAUDE_CONFIG_DIR
+    }
+    return (Join-Path $env:USERPROFILE '.claude')
+}
+
 function Resolve-MachineContext {
     param(
         [Parameter(Mandatory = $true)]
@@ -28,6 +35,7 @@ function Resolve-MachineContext {
             RepoRoot = $normalizedRepoRoot
             DefaultCursorProjectPath = 'I:\STUDY\python\project\backup-test-cursor\cursor-workplace'
             DefaultCodexRoot = $defaultCodexRoot
+            DefaultClaudeRoot = Get-DefaultClaudeRoot
         }
     }
 
@@ -37,6 +45,7 @@ function Resolve-MachineContext {
             RepoRoot = $normalizedRepoRoot
             DefaultCursorProjectPath = 'I:\PYTHON\OWN_PROJECT\backup-test-cursor\workplace'
             DefaultCodexRoot = $defaultCodexRoot
+            DefaultClaudeRoot = Get-DefaultClaudeRoot
         }
     }
 

@@ -11,6 +11,8 @@ scripts/
   update-from-src.ps1
   promotes.md
   readme.md
+  tests/
+    claude.ps1
   core/
     addresses.txt
     common.ps1
@@ -20,6 +22,7 @@ scripts/
       resolve-machine-context.ps1
     install/
       install-codex.ps1
+      install-claude.ps1
       install-cursor-project.ps1
 ```
 
@@ -29,6 +32,7 @@ scripts/
 
 - `github_repo_url`：GitHub 仓库地址。
 - `local_codex_root`：本机 Codex 根目录，填写到 `.codex` 这一层目录。
+- `local_claude_root`：Claude Code 用户配置根目录，未保存时使用 `CLAUDE_CONFIG_DIR` 或 `%USERPROFILE%\.claude`。
 - `cursor_project_path`：本机 Cursor 项目地址，填写到要写入规则的那个项目根目录。
 - `local_repo_path`：本机 `ai-rules-hub` 仓库地址，填写到仓库根目录，也就是 `ai-rules-hub` 这一层。
 
@@ -37,12 +41,14 @@ scripts/
 ```text
 github_repo_url=https://github.com/NBT-NEVER/ai-rules-hub.git
 local_codex_root=C:\Users\YourName\.codex
+local_claude_root=C:\Users\YourName\.claude
 cursor_project_path=D:\Projects\your-cursor-workspace
 local_repo_path=D:\Projects\ai-rules-hub
 ```
 
 填写说明：
 
+- `local_claude_root` 填写配置根目录，脚本在其下管理 `CLAUDE.md` 的独立区块和 `skills/`。直接调用 `install-claude.ps1` 时可用 `-ClaudeRoot` 指定，省略则使用环境变量或用户默认目录。
 - `local_codex_root` 不要填到 `skills` 子目录，应填 `.codex` 根目录，因为脚本会自动写入 `.codex\skills`。
 - `cursor_project_path` 不要填到 `.cursor\rules` 子目录，应填 Cursor 项目根目录，因为脚本会自动写入 `<项目根目录>\.cursor\rules`。
 - `local_repo_path` 不要填到 `scripts` 子目录，应填仓库根目录，因为脚本内部会再通过相对路径调用 `scripts\core`。
@@ -57,7 +63,7 @@ local_repo_path=D:\Projects\ai-rules-hub
 
 ### 1. `pull-and-deploy.ps1`
 
-作用：从 GitHub 拉取当前仓库后，继续部署到本机 Codex 和 Cursor。
+作用：从 GitHub 拉取当前仓库后，继续选择 Codex、Cursor 和 Claude Code 的任意组合。
 
 执行逻辑：
 
@@ -76,14 +82,14 @@ local_repo_path=D:\Projects\ai-rules-hub
 
 - 自动读取当前仓库地址或询问 `local_repo_path`。
 - 推送前自动检测代理并设置 Git 代理。
-- 先调用 `update-from-src.ps1`，确保本地部署与当前源代码一致。
+- 发布前先单独运行 `update-from-src.ps1`，确认本地部署与当前源代码一致。
 - 弹出输入框让用户填写本次提交说明。
 - 自动执行 `git add .`、`git commit -m`、`git push -u origin 当前分支`。
 - 远端地址固定为 `https://github.com/NBT-NEVER/ai-rules-hub.git`。
 
 ### 3. `update-from-src.ps1`
 
-作用：从当前源码重新构建，并按选择更新 Codex、Cursor 或两者。
+作用：从当前源码重新构建，并按选择更新 Codex、Cursor 和 Claude Code。
 
 执行逻辑：
 
@@ -91,10 +97,24 @@ local_repo_path=D:\Projects\ai-rules-hub
   - `1` 更新 Codex skill
   - `2` 更新 Cursor skill
   - `3` 同时更新 Codex 和 Cursor skill
+  - `4` 只更新 Claude Code
+  - `5` 同时更新 Codex 和 Claude Code
+  - `6` 同时更新 Cursor 和 Claude Code
+  - `7` 同时更新三端
 - 若要更新 Codex，会读取或询问 `local_codex_root`。
 - 若要更新 Cursor，会读取或询问 `cursor_project_path`。
-- 内部只调用 `core/build/build.ps1`、`core/install/install-codex.ps1`、`core/install/install-cursor-project.ps1`。
-- 完成后展示 Codex 地址、Cursor 地址以及所有 skill 的适用场景与功能。
+- 若要更新 Claude Code，会读取或询问 `local_claude_root`。
+- `core/build/build.ps1` 一次生成三套产物，按选择调用 `core/install/` 下的安装脚本。完成后展示实际安装地址和技能摘要。
+
+### 4. Claude Code 的更新范围
+
+`install-claude.ps1` 将 `dist/claude/CLAUDE.md` 写入现有个人指令中的 `ai-rules-hub:begin` 与 `ai-rules-hub:end` 标记之间。首次追加，后续只替换此区块。个人指令放在区块外。若标记重复、残缺或同名个人技能冲突，脚本会报错并保留原内容。
+
+只有带 `.ai-rules-hub-managed` 标记的技能目录由本仓库整体更新，改名或移除后同步清理旧目录。个人技能、插件和设置保持独立。通过下列命令在临时仓库中测试七种菜单组合与重复更新。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\claude.ps1
+```
 
 ## 四、窗口关闭行为
 
@@ -108,24 +128,24 @@ local_repo_path=D:\Projects\ai-rules-hub
 ### 1. 另一台电脑拉取并部署
 
 ```powershell
-pwsh .\scripts\pull-and-deploy.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\pull-and-deploy.ps1
 ```
 
 ### 2. 本机从源码重新部署
 
 ```powershell
-pwsh .\scripts\update-from-src.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\update-from-src.ps1
 ```
 
 ### 3. 提交并推送到 GitHub
 
 ```powershell
-pwsh .\scripts\github-push.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\github-push.ps1
 ```
 
 ## 六、维护原则
 
 - 根目录入口脚本只负责交互、地址管理、代理处理和调用链组织。
 - `core/` 只负责底层构建与安装，不在本次入口改造中调整其行为。
-- 以后若仓库地址、Codex 地址或 Cursor 地址变化，优先更新 `core/addresses.txt` 或在脚本运行时重新输入。
+- 以后若仓库地址或任一安装地址变化，优先更新 `core/addresses.txt` 或在脚本运行时重新输入。
 - 若要新增入口脚本，优先复用 `core/common.ps1` 中的共享函数，避免重复维护交互与地址逻辑。

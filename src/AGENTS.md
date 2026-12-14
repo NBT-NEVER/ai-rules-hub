@@ -14,6 +14,8 @@
 
 ## Skill 路由
 
+下文的 `skills/` 相对于当前工具的配置根目录。Claude Code 从其 `CLAUDE.md` 同级的 `skills/` 读取。若需修改这些规则，回到 `ai-rules-hub/src/` 维护。
+
 - 起草或修改中英文论文（含局部改写、润色、摘要、返修）时，动笔前先读 `skills/ieee-shared/SKILL.md` 及其指定的十篇论文结构总结和写作规则。未指定 IEEE 时也读取，按原稿、目标期刊或学校模板选用。只读文献、检索或纯排版无需触发。
 - IEEE 论文起草和论证重构用 `skills/ieee-writing`，保留原意的改稿用 `skills/ieee-polishing`，标题、摘要和关键词用 `skills/ieee-abstract`。
 - IEEE 实验与结果报告用 `skills/ieee-experiment`，制图用 `skills/ieee-figure`，IEEEtran 排版用 `skills/ieee-latex`，引用核查用 `skills/ieee-citation`。
@@ -54,9 +56,9 @@
 - 深度论文阅读涉及公式、中文笔记或正式学术表达：`paper-reading-zh` + `formula-character-expression` + `chinese-encoding-guard`；需要课程式成文时再加 `lab-report-writer`，需要降模板化时再加 `academic-anti-ai-writing`
 - 从已标注英文论文 PDF 提取灰色下划线英文单词、短语或整句标注并生成 CSV 词汇表：`skills/english-paper-vocabulary` + `skills/chinese-encoding-guard`
 - Word/docx 或高价值文件修改同时含中文内容：`skills/chinese-encoding-guard` + `skills/recall-thinking`
-- 安装或修改任意 skill 后，需要同步检查 `C:/Users/18030/.codex/AGENTS.md` 是否补充、删减或改写入口路由：`skills/skill-maintainer`
-- 涉及 skill 的更新、下载、部署、本地安装或 Cursor 项目级安装时，优先使用：`skills/skill-maintainer`
+- 安装或修改任意 skill 后，需要同步检查 `src/AGENTS.md` 的入口路由以及生成的 `AGENTS.md` 和 `CLAUDE.md`：`skills/skill-maintainer`
+- 涉及 skill 的更新、下载、部署、Codex 或 Claude Code 用户级安装、Cursor 项目级安装时，优先使用：`skills/skill-maintainer`
 - 涉及 skill 体系改完后的 `git add`、`git commit`、GitHub 同步、远端推送和推送失败排查时，优先组合使用：`skills/skill-maintainer` + `skills/git-github-remote-management`
-- 涉及反思总结写回 skill、沉淀新经验、增添新 skill，或需要把 `src` 自动同步到 Codex 和 Cursor 项目时，优先使用：`skills/skill-maintainer`
+- 涉及反思总结写回 skill、沉淀新经验、增添新 skill，或需要把 `src` 自动同步到 Codex、Cursor 项目或 Claude Code 时，优先使用：`skills/skill-maintainer`
 - 新增 skill、重构 skill 结构或明显修改 skill 元信息时，优先使用：`skills/skill-maintainer`，并同时参考 `C:/Users/18030/.codex/skills/.system/skill-creator`
 - 如果当前对话中的明确要求与 skill 规则冲突，以当前对话要求为准；如果仓库本地约束比 skill 更具体，优先遵守本地约束，再补充 skill 规则。

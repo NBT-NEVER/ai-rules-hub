@@ -18,9 +18,12 @@
 - Codex 产物：`I:/STUDY/python/project/backup-test-cursor/ai-rules-hub/dist/codex`
 - Cursor 产物：`I:/STUDY/python/project/backup-test-cursor/ai-rules-hub/dist/cursor`
 
+- Claude Code 产物：`dist/claude/CLAUDE.md` 与 `dist/claude/skills/`
+
 ### 4. 安装目标
 
 - Codex 安装目标：默认按当前机器的 `%USERPROFILE%/.codex` 自动判断，不再写死某个用户名目录
+- Claude Code 用户级安装目标用 `local_claude_root` 指定。未保存时先用 `CLAUDE_CONFIG_DIR`，否则用 `%USERPROFILE%/.claude`。
 - 默认 Cursor 项目级安装目标：按当前机器自动判断
   - 本机：`I:/STUDY/python/project/backup-test-cursor/cursor-workplace`
   - 远程电脑：`I:/PYTHON/OWN_PROJECT/backup-test-cursor/workplace`
@@ -35,12 +38,12 @@
 ### 6. 规则边界
 
 - 只纳入自定义 skill，不纳入 `.system`。
-- 以后只改 `src/`，不要手改 `dist/`，也不要手改已安装到 Codex 或 Cursor 项目里的产物。
+- 以后只改 `src/`，不要手改 `dist/`，也不要手改已安装到 Codex、Claude Code 或 Cursor 项目里的受管产物。
 - `.codex` 下的已安装 skill、副本规则、`AGENTS.md` 和其它受管产物都视为安装结果，不视为维护源；除读取 `.system/skill-creator` 一类系统参考外，不要把新的 skill 规则、反思总结或职责调整直接写进 `.codex`。
 - 如果发现 `.codex` 中内容与 `src/` 不一致，应回到仓库根目录下的 `src/` 修正，再通过 `build -> install` 覆盖安装产物，而不是就地修改 `.codex`。
 - 正确路径始终是：`src -> build -> dist -> install`。
-- 以后凡是反思、总结、写回经验、修改 skill、重命名 skill、增添新 skill，都必须只改 `src/`，改完后自动执行默认同步脚本，把 `src` 更新到 Codex 和默认 Cursor 项目。
-- 入口脚本必须先判断当前是哪一台电脑，再自动选择该机器对应的仓库默认路径、Cursor 项目路径和 Codex 路径。
+- 以后凡是反思、总结、写回经验、修改 skill、重命名 skill、增添新 skill，都必须只改 `src/`，改完后自动执行默认同步脚本，把 `src` 更新到 Codex、默认 Cursor 项目和 Claude Code。用户指定目标时只更新选中的端。
+- 入口脚本必须先判断当前是哪一台电脑，再自动选择该机器对应的仓库默认路径、Cursor 项目路径、Codex 和 Claude Code 配置根目录。
 
 ## 二、当前自定义 skill 清单与职责介绍
 
@@ -214,7 +217,7 @@
 4. 为什么应该修改这些文件而不是其它层。
 5. 新增、删除或改写了哪些规则。
 6. 如果涉及重命名、结构调整或职责调整，如何同步更新了 `src/AGENTS.md` 和本文件。
-7. 如果涉及部署，说明 build、install、Cursor 项目安装分别做了什么。
+7. 如果涉及部署，说明构建结果、实际选择的安装目标及验证情况。
 
 ## 六、标准工作流
 
@@ -223,24 +226,25 @@
 1. 先读取 `src/skills/skill-maintainer/SKILL.md` 与 `C:/Users/18030/.codex/skills/.system/skill-creator/SKILL.md`。
 2. 如果会新建或修改 `agents/openai.yaml`，再读取 `C:/Users/18030/.codex/skills/.system/skill-creator/references/openai_yaml.md`。
 3. 新 skill 的唯一正确源目录落点是：`I:/STUDY/python/project/backup-test-cursor/ai-rules-hub/src/skills/<skill-name>`。
-4. 不要把新 skill 直接创建到 `dist/`、`C:/Users/18030/.codex/skills`、`<ProjectPath>/.cursor/rules` 或任何已安装产物目录。
+4. 不要把新 skill 直接创建到 `dist/`、`C:/Users/18030/.codex/skills`、`<ClaudeRoot>/skills`、`<ProjectPath>/.cursor/rules` 或任何已安装产物目录。
 5. 目录结构至少包含 `SKILL.md`；如有需要，再补 `agents/openai.yaml`、`references/`、`scripts/`、`assets/`。
 6. 如果 skill 来自外部仓库，先检查目录名是否应与 `SKILL.md` frontmatter 中的 `name` 对齐；默认应优先对齐，除非用户明确要求保留外部仓库名。
 7. 如果新增 skill 改变了常见入口路由、职责边界或维护说明，同时更新：
    - `src/AGENTS.md`
    - `src/skills/skill-maintainer/references/skill-maintainer-rules.md`
 8. 完成 `src/` 修改后，立即运行 `scripts/update-from-src.ps1`。
-9. 默认同步链路始终是：`src -> scripts/core/build/build.ps1 -> dist -> scripts/core/install/install-codex.ps1 / scripts/core/install/install-cursor-project.ps1`。
+9. 默认同步链路始终是：`src -> scripts/core/build/build.ps1 -> dist -> scripts/core/install/install-codex.ps1 / scripts/core/install/install-cursor-project.ps1 / scripts/core/install/install-claude.ps1`。
 10. 只有在确认本地同步和安装产物都正确后，才按需要继续 Git 提交或 GitHub 推送。
 
 ### 1. 本机修改并本地生效
 
 1. 只修改 `src/` 下的源文件。
 2. 运行默认同步脚本 `scripts/update-from-src.ps1`。
-3. 默认同步脚本必须自动完成：
+3. 本机默认维护时选择 `7` 一次构建并更新三端。按用户指定的范围部署时只执行对应安装步骤。
    - `scripts/core/build/build.ps1`
    - `scripts/core/install/install-codex.ps1`
-   - `scripts/core/install/install-cursor-project.ps1`，目标固定为默认 Cursor 项目路径
+   - `scripts/core/install/install-cursor-project.ps1`，目标为选定的 Cursor 项目路径
+   - `scripts/core/install/install-claude.ps1`，目标为选定的 Claude Code 配置根目录
 4. 只有在确实需要覆盖其它 Cursor 项目时，才额外手动执行 `scripts/core/install/install-cursor-project.ps1 -ProjectPath <其它项目路径>`。
 
 ### 2. 发布到 GitHub
@@ -290,18 +294,26 @@
 - 不手改项目中的生成产物，改动应回到 `src/`
 - 根目录入口脚本保留分层，底层构建与安装脚本统一收纳到 `scripts/core` 分类目录。
 
+### 5. Claude Code 用户级安装
+
+- 从 `src/AGENTS.md` 生成 `dist/claude/CLAUDE.md`。安装时只更新用户 `CLAUDE.md` 内的 `ai-rules-hub` 标记区块，保留区块外个人指令。标记缺失一侧或重复时停止。
+- 保留完整技能目录和相对引用。只替换或清理本仓库用 `.ai-rules-hub-managed` 标记的技能。保留无关技能、插件和设置，遇到同名个人技能或目标链接则停止。不要把个人文件放入受管技能目录。
+- 通过 `scripts/tests/claude.ps1` 在隔离目录回归菜单组合、重复更新、个人内容保留及同名冲突。
+
 ## 七、自动执行与双渠道更新逻辑
 
 ### 1. 默认自动执行脚本
 
 - 默认脚本：`scripts/update-from-src.ps1`
-- 默认用途：只要 `src/` 中任何受管 skill 或 `src/AGENTS.md` 发生变化，就把最新规则自动同步到本机 Codex 与默认 Cursor 项目。
+- 默认用途：只要 `src/` 中任何受管 skill 或 `src/AGENTS.md` 发生变化，就把最新规则自动同步到本机 Codex、默认 Cursor 项目与 Claude Code。菜单 1、2、3 保留 Codex、Cursor、两者同步，4 为 Claude Code，5 和 6 分别为 Codex 或 Cursor 加 Claude Code，7 为三端同步。
 - 默认目标按机器自动判断：
   - 本机：
     - Codex：`%USERPROFILE%/.codex`
+    - Claude Code：`%USERPROFILE%/.claude`（可按配置更改）
     - Cursor：`I:/STUDY/python/project/backup-test-cursor/cursor-workplace`
   - 远程电脑：
     - Codex：`%USERPROFILE%/.codex`
+    - Claude Code：`%USERPROFILE%/.claude`（可按配置更改）
     - Cursor：`I:/PYTHON/OWN_PROJECT/backup-test-cursor/workplace`
 
 ### 1.1 GitHub 发布脚本
@@ -330,7 +342,7 @@
 2. 判断本次需求属于 `SKILL.md`、`references/*-rules.md`、`agents/openai.yaml`、`src/AGENTS.md` 还是 `scripts/*.ps1`。
 3. 只修改 `src/`。
 4. 修改后立即执行 `scripts/update-from-src.ps1`。
-5. 核对当前机器对应的 Codex 安装目录和默认 Cursor 项目目录中的产物是否已更新。
+5. 核对所选目标的安装目录和入口，三端同步时检查 Codex、Cursor 项目和 Claude Code。
 6. 如需长期保留，再执行 Git 提交与推送。
 
 ### 3. 渠道二：反思总结渠道
@@ -362,7 +374,8 @@
 6. `update-from-src.ps1` 应作为默认入口，优先用于 skill 更新与反思总结后的自动部署。
 7. `github-push.ps1` 负责串联默认同步与 GitHub 发布，不应绕过 `update-from-src.ps1` 直接推送未同步的源改动。
 8. 产物目录 `dist/` 允许被重建覆盖，不应手工维护。
-9. 如果 skill 被重命名，安装脚本应负责清理旧的受管目录，例如从 `codex-skill-maintainer` 迁移到 `skill-maintainer`。
+9. `scripts/core/install/install-claude.ps1` 负责用户级 Claude Code 规则区块和技能安装。
+10. 如果 skill 被重命名，安装脚本应负责清理旧的受管目录，例如从 `codex-skill-maintainer` 迁移到 `skill-maintainer`。
 
 ## 九、必须同步更新本文件的场景
 
@@ -377,14 +390,14 @@
 - 修改 `src -> dist -> install` 这条链路
 - 增加、删除或重构构建与安装脚本
 - 修改默认自动部署入口或默认 Cursor 项目路径
-- 改变 Codex 或 Cursor 的安装策略
+- 改变 Codex、Cursor 或 Claude Code 的安装策略
 - 调整 Python 文件头中的默认开发者署名或其他长期文件头约定
 - 调整 Python 文件头中的时间字段名、功能说明格式或版本号行规范
 
 ## 十、禁止项
 
 1. 不要直接手改 `dist/`。
-2. 不要直接手改 `C:/Users/18030/.codex/skills` 中受管 skill 的安装产物，除非是在调试安装脚本且之后会回写 `src/`。
+2. 不要直接手改 Codex、Cursor 或 Claude Code 中受管 skill 的安装产物，除非是在调试安装脚本且之后会回写 `src/`。
 3. 不要把 `.system` 技能混入这套自定义规则仓库。
 4. 不要在没有同步更新 `src/AGENTS.md` 与本文件的情况下重命名或重构 skill。
 5. 除非用户明确要求，否则不要推送到 GitHub；需要推送时优先使用 `scripts/github-push.ps1`。

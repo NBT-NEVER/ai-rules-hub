@@ -43,6 +43,7 @@ function Write-KeyValueFile {
     $orderedKeys = @(
         'github_repo_url',
         'local_codex_root',
+        'local_claude_root',
         'cursor_project_path',
         'local_repo_path'
     )
@@ -63,7 +64,7 @@ function Get-AddressConfig {
     $storePath = Get-AddressStorePath
     $config = Read-KeyValueFile -Path $storePath
 
-    foreach ($key in @('github_repo_url', 'local_codex_root', 'cursor_project_path', 'local_repo_path')) {
+    foreach ($key in @('github_repo_url', 'local_codex_root', 'local_claude_root', 'cursor_project_path', 'local_repo_path')) {
         if (-not $config.Contains($key)) {
             $config[$key] = ''
         }
@@ -178,6 +179,16 @@ function Ensure-CodexRoot {
     }
 
     return (Get-ConfirmedAddressValue -Prompt '请确认 Codex 根目录路径。' -StoreKey 'local_codex_root' -Config $Config -MustNotBeEmpty)
+}
+
+function Ensure-ClaudeRoot {
+    param([Parameter(Mandatory = $true)][System.Collections.IDictionary]$Config)
+
+    if ([string]::IsNullOrWhiteSpace($Config['local_claude_root'])) {
+        $Config['local_claude_root'] = Get-DefaultClaudeRoot
+    }
+
+    return (Get-ConfirmedAddressValue -Prompt '请确认 Claude Code 配置根目录。' -StoreKey 'local_claude_root' -Config $Config -MustNotBeEmpty)
 }
 
 function Ensure-CursorProjectPath {
@@ -306,7 +317,7 @@ function Show-SkillSummary {
         [string]$RepoPath
     )
 
-    $skills = Get-SkillSummary -RepoPath $RepoPath
+    $skills = @(Get-SkillSummary -RepoPath $RepoPath)
     if ($skills.Count -eq 0) {
         Write-Host '未找到可展示的技能。'
         return

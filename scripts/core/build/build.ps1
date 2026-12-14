@@ -46,19 +46,25 @@ $srcRoot = Join-Path $repoRoot 'src'
 $distRoot = Join-Path $repoRoot 'dist'
 $codexRoot = Join-Path $distRoot 'codex'
 $codexSkillsRoot = Join-Path $codexRoot 'skills'
+$claudeRoot = Join-Path $distRoot 'claude'
+$claudeSkillsRoot = Join-Path $claudeRoot 'skills'
 $cursorRoot = Join-Path $distRoot 'cursor'
 $cursorProjectTemplateRoot = Join-Path $cursorRoot 'project-template'
 $cursorRulesRoot = Join-Path $cursorProjectTemplateRoot '.cursor\rules'
 
 Reset-Directory -Path $codexRoot
 Reset-Directory -Path $cursorRoot
+Reset-Directory -Path $claudeRoot
 
 New-Item -ItemType Directory -Path $codexSkillsRoot -Force | Out-Null
 New-Item -ItemType Directory -Path $cursorRulesRoot -Force | Out-Null
+New-Item -ItemType Directory -Path $claudeSkillsRoot -Force | Out-Null
 
 Copy-Item (Join-Path $srcRoot 'AGENTS.md') (Join-Path $codexRoot 'AGENTS.md') -Force
 Copy-Item (Join-Path $srcRoot 'AGENTS.md') (Join-Path $cursorProjectTemplateRoot 'AGENTS.md') -Force
 Copy-Item (Join-Path $srcRoot 'AGENTS.md') (Join-Path $cursorRoot 'user-rules.txt') -Force
+
+Copy-Item (Join-Path $srcRoot 'AGENTS.md') (Join-Path $claudeRoot 'CLAUDE.md') -Force
 
 $skillDirectories = Get-ChildItem -Path (Join-Path $srcRoot 'skills') -Directory | Sort-Object Name
 $manifestSkills = @()
@@ -67,6 +73,7 @@ foreach ($skillDirectory in $skillDirectories) {
     $sourceSkillPath = $skillDirectory.FullName
     $targetCodexSkillPath = Join-Path $codexSkillsRoot $skillDirectory.Name
     Copy-Item $sourceSkillPath $targetCodexSkillPath -Recurse -Force
+    Copy-Item -LiteralPath $sourceSkillPath -Destination $claudeSkillsRoot -Recurse -Force
 
     $skillFile = Join-Path $sourceSkillPath 'SKILL.md'
     $metadata = Get-SkillMetadata -SkillFile $skillFile
