@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectPath
 )
@@ -36,6 +36,21 @@ foreach ($legacyRule in $manifest.legacyCursorRuleFiles) {
     }
 }
 
+# 只清理上次由本脚本装入、本次清单已不含的规则文件，不触碰项目自有规则。
+$stateFile = Join-Path $targetRulesRoot '.ai-rules-hub-installed.json'
+$currentFiles = @($manifest.managedSkills | ForEach-Object { $_.CursorRuleFile })
+if (Test-Path -LiteralPath $stateFile) {
+    $previousFiles = Get-Content -Raw -Encoding UTF8 -LiteralPath $stateFile | ConvertFrom-Json  # 5.1 返回整个数组，直接遍历
+    foreach ($file in $previousFiles) {
+        if ($file -notmatch '^[a-z0-9][a-z0-9-]*\.mdc$' -or $currentFiles -contains $file) { continue }
+        $stalePath = Join-Path $targetRulesRoot $file
+        if (Test-Path -LiteralPath $stalePath) {
+            Remove-Item -LiteralPath $stalePath -Force
+            Write-Output ('已清理旧规则：' + $file)
+        }
+    }
+}
+
 foreach ($skill in $manifest.managedSkills) {
     $targetRulePath = Join-Path $targetRulesRoot $skill.CursorRuleFile
     if (Test-Path $targetRulePath) {
@@ -46,4 +61,5 @@ foreach ($skill in $manifest.managedSkills) {
     Copy-Item $sourceRulePath $targetRulePath -Force
 }
 
+ConvertTo-Json -InputObject $currentFiles | Set-Content -Path $stateFile -Encoding UTF8
 Write-Output 'CURSOR_PROJECT_INSTALL_COMPLETE'

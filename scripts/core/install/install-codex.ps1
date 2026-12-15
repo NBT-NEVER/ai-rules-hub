@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$CodexRoot = 'C:\Users\18030\.codex'
 )
 
@@ -31,6 +31,21 @@ foreach ($legacyDirectory in $manifest.legacyCodexSkillDirectories) {
     }
 }
 
+# 只清理上次由本脚本装入、本次清单已不含的 skill，不触碰个人或系统 skill。
+$stateFile = Join-Path $targetSkillsRoot '.ai-rules-hub-installed.json'
+$currentNames = @($manifest.managedSkills | ForEach-Object { $_.DirectoryName })
+if (Test-Path -LiteralPath $stateFile) {
+    $previousNames = Get-Content -Raw -Encoding UTF8 -LiteralPath $stateFile | ConvertFrom-Json  # 5.1 返回整个数组，直接遍历
+    foreach ($name in $previousNames) {
+        if ($name -notmatch '^[a-z0-9][a-z0-9-]*$' -or $currentNames -contains $name) { continue }
+        $stalePath = Join-Path $targetSkillsRoot $name
+        if (Test-Path -LiteralPath $stalePath) {
+            Remove-Item -LiteralPath $stalePath -Recurse -Force
+            Write-Output ('已清理旧 skill：' + $name)
+        }
+    }
+}
+
 foreach ($skill in $manifest.managedSkills) {
     $targetPath = Join-Path $targetSkillsRoot $skill.DirectoryName
     if (Test-Path $targetPath) {
@@ -41,4 +56,5 @@ foreach ($skill in $manifest.managedSkills) {
     Copy-Item $sourcePath $targetPath -Recurse -Force
 }
 
+ConvertTo-Json -InputObject $currentNames | Set-Content -Path $stateFile -Encoding UTF8
 Write-Output 'CODEX_INSTALL_COMPLETE'

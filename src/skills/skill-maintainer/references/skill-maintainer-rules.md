@@ -395,6 +395,7 @@
 8. 产物目录 `dist/` 允许被重建覆盖，不应手工维护。
 9. `scripts/core/install/install-claude.ps1` 负责用户级 Claude Code 规则区块和技能安装。
 10. 如果 skill 被重命名，安装脚本应负责清理旧的受管目录，例如从 `codex-skill-maintainer` 迁移到 `skill-maintainer`。
+11. 删除或重命名 skill 后，三端安装脚本自动清理旧产物。Claude Code 按 `.ai-rules-hub-managed` 标记识别。Codex 和 Cursor 项目没有目录内标记，改在目标目录写 `.ai-rules-hub-installed.json`（Codex 在 `skills/`，Cursor 在 `.cursor/rules/`），记录本脚本上次装入的名字，下次安装时只删除“上次装入、本次清单已不含”的项，个人 skill 和项目自有规则不受影响。该文件由脚本维护，不要手改。首次运行没有状态文件，不会清理更早遗留的旧产物，这类旧产物需手动删除一次。
 
 ## 九、必须同步更新本文件的场景
 
