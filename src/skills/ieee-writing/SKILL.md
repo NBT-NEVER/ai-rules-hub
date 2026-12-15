@@ -1,6 +1,6 @@
 ---
 name: ieee-writing
-description: 为 IEEE Transactions 从零起草或重建章节论证：先建立贡献-证据映射，再按 Fig. 1 → System Model → Method → Analysis → Experiments → Introduction → Abstract → Related Work 的顺序成文，交付可直接进 LaTeX 的草稿与缺口清单。用于"起草引言""写方法节""搭论文骨架""贡献列表怎么写""Related Work 怎么分族""审稿人说增量不足、重写论证"等请求。已有文本只改语言与声称强度时用 ieee-polishing；只做标题、摘要、Index Terms 时用 ieee-abstract；投稿前的选刊与改投用 ieee-journal-match。
+description: 为 IEEE Transactions 从零起草或重建章节论证：先建立贡献-证据映射，再按 Fig. 1 → System Model → Method → Analysis → Experiments → Introduction → Abstract → Related Work 的顺序成文，交付可直接进 LaTeX 的草稿与缺口清单。用于"起草引言""写方法节""搭论文骨架""贡献列表怎么写""Related Work 怎么分族""审稿人说增量不足、重写论证"等请求。给出参考论文、要求仿其系统模型与算法两节逐段改写并逐式讲解变量时，同样用本技能。已有文本只改语言与声称强度时用 ieee-polishing；只做标题、摘要、Index Terms 时用 ieee-abstract；投稿前的选刊与改投用 ieee-journal-match。
 ---
 
 # IEEE Transactions 章节起草 — 路由
@@ -168,6 +168,7 @@ Fig. 1 是全文的空间索引。读者与审稿人先靠它建立心智模型�
 ## 7. 按需读 references
 
 - [references/section-skeletons.md](references/section-skeletons.md) — 每节的骨架模板、句子槽位、篇幅配额、压缩优先级。写任何一节前读对应小节。
+- [references/model-algorithm-from-reference.md](references/model-algorithm-from-reference.md) — 本地增补。用户给出参考论文，要求仿其系统模型与算法两节逐段逐句改写、写全决策变量与约束公式并逐式讲解变量时读。
 - [references/argument-patterns.md](references/argument-patterns.md) — 对照式、构造式、下界式、权衡式四种论证模式，含 IEEE 语境例句与所需证据。审稿人说"增量不足""论证跳跃"时读。
 - [references/opening-and-transitions.md](references/opening-and-transitions.md) — 段落开头的功能位、可复用过渡模式、反例清单。同一段开头连续三次同型，或过渡靠 `Moreover`/`Furthermore` 堆叠时读。
 - [../ieee-shared/core/terminology-ledger.md](../ieee-shared/core/terminology-ledger.md) — 需要建术语表或符号表时。

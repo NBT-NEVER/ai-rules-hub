@@ -85,6 +85,8 @@ references:
   on_demand:
     - condition: 需要每节的骨架模板、句子槽位或篇幅配额
       path: references/section-skeletons.md
+    - condition: 用户给出参考论文，要求仿照其模型与算法章节，逐段逐句迁移，并要求完整公式与逐式变量讲解（不设 Nomenclature）
+      path: references/model-algorithm-from-reference.md
     - condition: 审稿人说增量不足、论证跳跃，或不确定这一节该用哪种论证模式
       path: references/argument-patterns.md
     - condition: 段落开头雷同、过渡靠连接词堆叠、首句无信息

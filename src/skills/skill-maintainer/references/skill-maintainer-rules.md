@@ -70,7 +70,7 @@
 - `ieee-shared`
   负责中英文论文起草与修改的共同入口。先读 `references/00_十篇论文结构性总结与写作参考.md` 与 `references/manuscript-rules.md`，核对研究证据、节次安排与结论范围。非 IEEE 稿件保留目标模板和原有论文技能的职责。
 - `ieee-writing`
-  负责 IEEE 全稿或单节起草、论证重构与贡献证据映射，按实际研究选择结构。
+  负责 IEEE 全稿或单节起草、论证重构与贡献证据映射，按实际研究选择结构。本地增补 `references/model-algorithm-from-reference.md`：仿参考论文改写系统模型与算法两节，逐段逐句判断能用、改写或舍弃，写全决策变量、约束、目标、算子与自适应层的公式，按 where 从句逐式讲解变量（不设 Nomenclature）。
 - `ieee-polishing`
   负责 IEEE 既有正文润色、翻译、压缩与主张强度核对，保留技术含义、符号、数字与引用。
 - `ieee-abstract`
@@ -107,9 +107,28 @@
 
 文献相关 skill 采用三段式职责链：`literature-downloader` 解决“找到并合法取得材料”，`paper-reading-zh` 解决“形成可核验的阅读判断”，`lab-report-writer` 或 `academic-paper-strategist` 解决“按目标文档写出或映射这些判断”。除非未来出现共同脚本、共同输入和共同输出，不能仅因主题相近就把三者合成一个 skill。
 
+### 论文写作技能组的分工与合并原则
+
+论文写作类 skill 按“写什么、写给谁、用什么格式”分工，不按主题相近合并。
+
+| 任务 | 入口 skill | 不属于它的内容 |
+|---|---|---|
+| 整稿或单节的结构、贡献与证据映射 | `ieee-shared`、`ieee-writing` | 模型与算法两节的逐式写法 |
+| 模型与算法两节仿参考论文改写、公式与变量讲解 | `ieee-writing`（`references/model-algorithm-from-reference.md`） | 摘要、润色 |
+| 标题、摘要、Index Terms | `ieee-abstract` | 正文章节 |
+| 既有英文正文的润色、翻译、压缩 | `ieee-polishing` | 新起草的论证 |
+| 中文说明性文字、实验报告、算法说明 | `lab-report-writer` | 英文期刊稿 |
+| 中文正式文本降模板化 | `academic-anti-ai-writing` | 英文稿 |
+| 本科论文从项目证据出发的规划与 Word 定稿 | `academic-paper-strategist`、`academic-paper-composer` | 英文期刊稿 |
+| 严格按模板的 `.tex` 文件 | `latex-coding-report-requirements` | 内容写作 |
+
+合并判断：只有出现共同脚本、共同输入和共同输出时才合并。IEEE 十一个原名技能及 `ieee-shared` 为上游导入，按下一节保持原名，不并入其他 skill，也不在其外另建同类写作 skill。本地新增的写作规则以 reference 形式并入对应 IEEE 技能，并在 `manifest.yaml` 或 `SKILL.md` 登记读取条件。`academic-paper-strategist` 与 `academic-paper-composer` 是规划到定稿的前后两步，各自带不同的 references 和检查步骤，也保持独立。新增的写作类能力先判断能否并入上表已有行，放不进时再新建 skill。
+
 ### IEEE 技能组的维护
 
 上游为 [NBUSAI-INSSLab/ieee-trans-skills](https://github.com/NBUSAI-INSSLab/ieee-trans-skills)，导入版本见 `ieee-shared/references/manuscript-rules.md`。保留 11 个原名技能及同级 `ieee-shared` 共享资源目录。共享目录增加本地 `SKILL.md`，供构建脚本识别并作为论文通用入口。保留上游 MIT 许可、共享模板、规则、期刊资料、脚本与各技能依赖的相对路径。
+
+本地增补文件（`ieee-shared/references/00_十篇论文结构性总结与写作参考.md`、`ieee-writing/references/model-algorithm-from-reference.md`）不来自上游，更新时保留。
 
 更新时合并本地入口和读取规则，保留 `ieee-writing`、`ieee-polishing` 的 `always_load` 及专项技能改文前的读取提示。十篇总结是从 `papers-LaTex/src/PDF/format/` 导入的完整快照，更新该参考时以用户指定版本核对内容和哈希。不要用上游目录覆盖本地增补。检查跨目录链接、清单路径及默认 Cursor 项目借用的本机 Codex 资源后按标准流程部署。
 

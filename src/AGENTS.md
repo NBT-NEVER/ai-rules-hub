@@ -17,7 +17,7 @@
 下文的 `skills/` 相对于当前工具的配置根目录。Claude Code 从其 `CLAUDE.md` 同级的 `skills/` 读取。若需修改这些规则，回到 `ai-rules-hub/src/` 维护。
 
 - 起草或修改中英文论文（含局部改写、润色、摘要、返修）时，动笔前先读 `skills/ieee-shared/SKILL.md` 及其指定的十篇论文结构总结和写作规则。未指定 IEEE 时也读取，按原稿、目标期刊或学校模板选用。只读文献、检索或纯排版无需触发。
-- IEEE 论文起草和论证重构用 `skills/ieee-writing`，保留原意的改稿用 `skills/ieee-polishing`，标题、摘要和关键词用 `skills/ieee-abstract`。
+- IEEE 论文起草和论证重构（含仿参考论文改写系统模型与算法两节、逐式讲解变量）用 `skills/ieee-writing`，保留原意的改稿用 `skills/ieee-polishing`，标题、摘要和关键词用 `skills/ieee-abstract`。
 - IEEE 实验与结果报告用 `skills/ieee-experiment`，制图用 `skills/ieee-figure`，IEEEtran 排版用 `skills/ieee-latex`，引用核查用 `skills/ieee-citation`。
 - IEEE 选刊和改投用 `skills/ieee-journal-match`，预审用 `skills/ieee-reviewer`，返修回复用 `skills/ieee-response`，投稿检查用 `skills/ieee-submission`。
 - 中文内容读写、防乱码、中文抽取/转存/写回、可复制到 Word 或写入 LaTeX 源文件的中文材料：`skills/chinese-encoding-guard`
