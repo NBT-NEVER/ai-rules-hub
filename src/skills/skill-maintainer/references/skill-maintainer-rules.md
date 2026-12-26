@@ -68,9 +68,9 @@
 - `formula-character-expression`
   负责公式字符表示/表达、对话中公式的完全渲染版与 LaTeX 版顺序、Word/PPT LaTeX 版选择逻辑、变量解释格式，以及同目录 README 中 GitHub 可渲染公式规则的转接说明。
 - `ieee-shared`
-  负责中英文论文起草与修改的共同入口。先读 `references/00_十篇论文结构性总结与写作参考.md` 与 `references/manuscript-rules.md`，核对研究证据、节次安排与结论范围。非 IEEE 稿件保留目标模板和原有论文技能的职责。
+  负责中英文论文起草与修改的共同入口。先读 `references/00_十篇论文结构性总结与写作参考.md` 与 `references/manuscript-rules.md`，核对研究证据、节次安排与结论范围。英文写作与润色共用语言、标题、表格和术语来源 CSV 规则。非 IEEE 稿件保留目标模板和原有论文技能的职责。
 - `ieee-writing`
-  负责 IEEE 全稿或单节起草、论证重构与贡献证据映射，按实际研究选择结构。本地增补 `references/model-algorithm-from-reference.md`：仿参考论文改写系统模型与算法两节，逐段逐句判断能用、改写或舍弃，写全决策变量、约束、目标、算子与自适应层的公式，按 where 从句逐式讲解变量（不设 Nomenclature）。
+  负责 IEEE 全稿或单节起草、论证重构与贡献证据映射。建模、算法、神经网络、公式说明及实现核对使用本地增补 `references/model-algorithm-from-reference.md`。其中逐段逐句迁移流程仅在仿参考论文改写时使用。
 - `ieee-polishing`
   负责 IEEE 既有正文润色、翻译、压缩与主张强度核对，保留技术含义、符号、数字与引用。
 - `ieee-abstract`
@@ -80,7 +80,7 @@
 - `ieee-figure`
   负责论文图件设计、尺寸、分辨率与灰度检查，保留配套检查脚本。
 - `ieee-latex`
-  负责 IEEEtran 排版、页数审计与浮动体问题，明确给定的模板仍优先。
+  负责 IEEEtran 排版、页数审计、浮动体问题及 PDF 公式编号链接核验，明确给定的模板仍优先。
 - `ieee-citation`
   负责 IEEE 数字引用、BibTeX 格式、题录与引文核查。
 - `ieee-journal-match`
@@ -114,7 +114,7 @@
 | 任务 | 入口 skill | 不属于它的内容 |
 |---|---|---|
 | 整稿或单节的结构、贡献与证据映射 | `ieee-shared`、`ieee-writing` | 模型与算法两节的逐式写法 |
-| 模型与算法两节仿参考论文改写、公式与变量讲解 | `ieee-writing`（`references/model-algorithm-from-reference.md`） | 摘要、润色 |
+| 建模与算法写作、公式与变量讲解、仿参考论文改写 | `ieee-writing`（`references/model-algorithm-from-reference.md`） | 摘要、润色 |
 | 标题、摘要、Index Terms | `ieee-abstract` | 正文章节 |
 | 既有英文正文的润色、翻译、压缩 | `ieee-polishing` | 新起草的论证 |
 | 中文说明性文字、实验报告、算法说明 | `lab-report-writer` | 英文期刊稿 |

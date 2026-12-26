@@ -1,6 +1,6 @@
 ---
 name: ieee-latex
-description: Build, audit, and repair the LaTeX layout of an IEEE Transactions manuscript - IEEEtran usage, page-count audit, float rescue, booktabs tables, algorithm and theorem environments, and submission file lists. Use for IEEE LaTeX 排版、页数超限、图片乱跑、浮动体修复、表格三线表、算法伪代码、overfull 修复. Use ieee-figure when the figure content itself must change (size, fonts, encoding), ieee-polishing when text compression is the lever, and ieee-writing when a section must be rewritten.
+description: Build, audit, and repair the LaTeX layout of an IEEE Transactions manuscript - IEEEtran usage, page-count audit, float rescue, booktabs tables, algorithm and theorem environments, and submission file lists. Use for IEEE LaTeX 排版、页数超限、图片乱跑、浮动体修复、表格三线表、算法伪代码、公式编号链接核查与修复、overfull 修复. Use ieee-figure when the figure content itself must change (size, fonts, encoding), ieee-polishing when text compression is the lever, and ieee-writing when a section must be rewritten.
 ---
 
 # IEEE Transactions LaTeX — Workflow
@@ -66,6 +66,8 @@ mergeable figures third. Never compress with `\vspace`, negative
 `\baselineskip`, or sub-8 pt fonts — the production stage rejects these.
 
 ### 7. Verify and hand over
+
+For equation numbers and cross-references, apply [the PDF link checks in §8](references/page-audit.md).
 
 Recompile the full chain, rerun `scripts/page_audit.py`, and confirm zero
 errors and no overfull boxes above 5 pt. Deliver the submission file list:

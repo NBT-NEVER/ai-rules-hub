@@ -1,6 +1,6 @@
 ---
 name: ieee-shared
-description: 起草或修改中英文论文时先读十篇论文结构总结，按研究证据选择章节安排并核查主张。适用于整稿、单节、摘要、重写、润色和返修，包括未指定期刊的稿件。Use for drafting or revising a paper or manuscript. 仅查文献、读论文或排版时无需加载。
+description: 起草或修改中英文论文时先读十篇论文结构总结，按研究证据选择章节安排并核查主张。适用于英文专业术语核查与来源 CSV、整稿、单节、摘要、重写、润色和返修，包括未指定期刊的稿件。Use for drafting or revising a paper or manuscript. 仅查文献、读论文或排版时无需加载。
 ---
 
 # 论文起草与修改入口

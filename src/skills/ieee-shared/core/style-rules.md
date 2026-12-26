@@ -27,7 +27,7 @@
 
 - `I. INTRODUCTION`、`A. Subsection`、`1) Subsubsection:`（run-in）。
 - Reference 段标题为 `REFERENCES`，Acknowledgement 为 `ACKNOWLEDGMENT`（单数，IEEE 拼写）。
-- 不要 `IV. RESULTS AND DISCUSSION` 混装；Transactions 通常拆成 `EXPERIMENTS` 与 `CONCLUSION`。
+- 英文章节标题只写一个主题，明确研究对象或方法，不用连词 `and`。涉及独立内容时拆分小节，分别命名。
 
 ## 5. 交叉引用
 
@@ -52,7 +52,8 @@
 
 - 美式拼写，全文统一（`modeling` 不是 `modelling`）。
 - 时态：方法/推导用现在时，实验操作用过去时，图表结论用现在时。
-- 避免第一人称复数滥用；`we` 可以用于描述作者动作，不要用于描述结果（`we can see` → `Fig. 1 shows`）。
+- 英文用完整短句，一句表达一个主要意思。拆开逗号串联的分句和多层从句，保留句间的因果、条件或递进关系。
+- 减少以 `We` 开头的句子。作者的动作可用 `we`，描述结果时直接以图表或研究对象作主语（`we can see` → `Fig. 1 shows`）。
 - 禁止 `obviously`、`clearly`、`of course`、`it is well known that` 作为论证替代。
 
 ## 9. 常见扣分词表
